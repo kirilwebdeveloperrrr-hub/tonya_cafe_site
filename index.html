@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ДИВОсмак — незвичайні рецепти світу</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #285b43;
+  --light: #eaf2e9;
+  --white: #fbfcf8;
+  --text: #20352a;
+  --muted: #718076;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+}
+
+header {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid #e3eae1;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--green);
+  font-size: 21px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--muted);
+  margin-left: 25px;
+  font-size: 13px;
+}
+
+.hero {
+  padding: 85px 7%;
+  background: linear-gradient(120deg, #edf4eb, #fbfcf8);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "✿  ◌  ✳  ❀";
+  position: absolute;
+  right: 5%;
+  top: 30px;
+  color: #285b431c;
+  font-size: 75px;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(45px, 7vw, 78px);
+  line-height: 1.1;
+  color: var(--green);
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 550px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.label {
+  color: #477b5d;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.toolbar {
+  padding: 30px 6%;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.search {
+  padding: 13px 20px;
+  border: 1px solid #e3eae1;
+  border-radius: 30px;
+  font-size: 14px;
+  min-width: 250px;
+}
+
+button {
+  padding: 11px 17px;
+  border: 1px solid #e3eae1;
+  border-radius: 30px;
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  margin: 3px;
+}
+
+button.active,
+button:hover {
+  background: var(--green);
+  color: white;
+}
+
+.grid {
+  padding: 10px 6% 80px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e3eae1;
+  border-radius: 18px;
+  overflow: hidden;
+  transition: .3s;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #254b3010;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 22px;
+  position: relative;
+}
+
+.card-body::after {
+  content: "✿";
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  color: #4d805015;
+  font-size: 65px;
+  pointer-events: none;
+}
+
+.tag {
+  font-size: 11px;
+  color: #477b5d;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+h2 {
+  font-family: "Playfair Display", serif;
+  color: var(--green);
+  font-size: 24px;
+}
+
+.origin {
+  color: #98a49a;
+  font-size: 12px;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+details {
+  border-top: 1px solid #e3eae1;
+  margin-top: 18px;
+  padding-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.recipe {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.recipe strong {
+  color: var(--green);
+}
+
+footer {
+  padding: 40px 6%;
+  background: var(--green);
+  color: white;
+  font-size: 13px;
+}
+
+@media(max-width: 950px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ДИВОсмак®</div>
+  <nav>
+    <a href="#recipes">Рецепти</a>
+    <a href="#about">Про нас</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="label">Кулінарія без правил · 2017—2026</div>
+  <h1>Світ на смак.<br>Трохи дивний.</h1>
+  <p>
+    Від кавуна, що прикидається стейком,
+    до морозива кольору ночі.
+    Відкрийте для себе найнезвичайніші
+    гастрономічні експерименти світу.
+  </p>
+</section>
+
+<section class="toolbar" id="recipes">
+  <input
+    class="search"
+    id="search"
+    type="search"
+    placeholder="Знайти дивний рецепт..."
+  >
+
+  <div>
+    <button class="active" data-filter="all">Усі</button>
+    <button data-filter="sweet">Солодке</button>
+    <button data-filter="savory">Несолодке</button>
+    <button data-filter="drink">Напої</button>
+  </div>
+</section>
+
+<div id="count" style="padding:10px 6%;color:#718076">
+  Рецепти
+</div>
+
+<main class="grid" id="grid"></main>
+
+<footer id="about">
+  <h3>ДИВОсмак</h3>
+  Їжа — це цікавість, яку можна скуштувати.
+  <br><br>
+  Колекція незвичайних рецептів з усього світу.
+</footer>
+
+<script>
+const recipes = [
+{
+title:"Стейк із кавуна",
+tag:"Несолодке",
+type:"savory",
+origin:"США",
+desc:"Кавун, обсмажений як справжній стейк.",
+img:"https://images.unsplash.com/photo-1563114773-84221bd62daa",
+ingredients:[
+"2 товсті скибки кавуна",
+"1 ложка соєвого соусу",
+"Копчена паприка",
+"Оливкова олія",
+"Лайм"
+],
+steps:[
+"Зріжте шкірку кавуна.",
+"Змішайте соєвий соус, паприку та олію.",
+"Змастіть кавун маринадом.",
+"Обсмажте по 3–4 хвилини з кожного боку."
+]
+},
+{
+title:"Пончик-суші",
+tag:"Несолодке",
+type:"savory",
+origin:"Японія / США",
+desc:"Суші у формі пончика з лососем та авокадо.",
+img:"https://images.unsplash.com/photo-1579871494447-9811cf80d66c",
+ingredients:[
+"250 г рису для суші",
+"100 г лосося",
+"Половина авокадо",
+"Огірок",
+"Норі",
+"Кунжут"
+],
+steps:[
+"Зваріть рис.",
+"Викладіть його у форму пончика.",
+"Додайте лосось, авокадо та огірок.",
+"Прикрасьте кунжутом."
+]
+},
+{
+title:"Чорне вугільне морозиво",
+tag:"Солодке",
+type:"sweet",
+origin:"Азія",
+desc:"Незвичайне чорне морозиво з ванільним смаком.",
+img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb",
+ingredients:[
+"400 мл кокосового молока",
+"200 мл вершків",
+"80 г цукру",
+"Ваніль",
+"Харчове активоване вугілля"
+],
+steps:[
+"Змішайте молоко, вершки та цукор.",
+"Додайте ваніль і харчове вугілля.",
+"Заморозьте суміш.",
+"Перемішуйте до кремової текстури."
+]
+},
+{
+title:"Хмарний хліб",
+tag:"Несолодке",
+type:"savory",
+origin:"Інтернет-тренд 2020",
+desc:"Надзвичайно повітряний хліб із яєць.",
+img:"https://images.unsplash.com/photo-1509440159596-0249088772ff",
+ingredients:[
+"3 яйця",
+"3 ложки крем-сиру",
+"Розпушувач",
+"Сіль"
+],
+steps:[
+"Відокремте білки від жовтків.",
+"Збийте білки до стійких піків.",
+"Змішайте жовтки з крем-сиром.",
+"Обережно з'єднайте суміші.",
+"Випікайте 25 хвилин при 150°C."
+]
+},
+{
+title:"Зелений матча-лате",
+tag:"Напої",
+type:"drink",
+origin:"Японія",
+desc:"Ніжний молочний напій із яскравою зеленою матчею.",
+img:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7",
+ingredients:[
+"1 ложка матчі",
+"60 мл гарячої води",
+"180 мл молока",
+"Мед"
+],
+steps:[
+"Просійте матчу в чашку.",
+"Додайте воду температурою 80°C.",
+"Збийте вінчиком.",
+"Влийте спінене молоко."
+]
+},
+{
+title:"Шоколадний хумус",
+tag:"Солодке",
+type:"sweet",
+origin:"Сучасна кухня",
+desc:"Шоколадний десерт із нуту.",
+img:"https://images.unsplash.com/photo-1511381939415-e44015466834",
+ingredients:[
+"240 г вареного нуту",
+"2 ложки какао",
+"Тахіні",
+"Кленовий сироп",
+"Ваніль"
+],
+steps:[
+"Промийте нут.",
+"Додайте решту інгредієнтів.",
+"Збийте блендером до однорідності.",
+"Подавайте з фруктами."
+]
+},
+{
+title:"Піца з маринованими огірками",
+tag:"Несолодке",
+type:"savory",
+origin:"США",
+desc:"Піца з незвичайним кисло-солоним смаком.",
+img:"https://images.unsplash.com/photo-1579751626657-72bc17010498",
+ingredients:[
+"Основа для піци",
+"100 г сметани",
+"Моцарела",
+"Мариновані огірки",
+"Часник",
+"Кріп"
+],
+steps:[
+"Змішайте сметану з часником.",
+"Нанесіть соус на основу.",
+"Додайте сир та огірки.",
+"Випікайте при 220°C 10–14 хвилин."
+]
+},
+{
+title:"Авокадо-шоколадний мус",
+tag:"Солодке",
+type:"sweet",
+origin:"Сучасна веганська кухня",
+desc:"Шовковистий шоколадний десерт з авокадо.",
+img:"https://images.unsplash.com/photo-1547592180-85f173990554",
+ingredients:[
+"2 авокадо",
+"3 ложки какао",
+"Кленовий сироп",
+"Ваніль",
+"Сіль"
+],
+steps:[
+"Вийміть м'якоть авокадо.",
+"Додайте какао та сироп.",
+"Збийте до кремової текстури.",
+"Охолодіть 30 хвилин."
+]
+},
+{
+title:"Кімчі-гриль сендвіч",
+tag:"Несолодке",
+type:"savory",
+origin:"Корея",
+desc:"Гостра капуста кімчі та розплавлений сир.",
+img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af",
+ingredients:[
+"4 скибки хліба",
+"100 г кімчі",
+"100 г чедеру",
+"Вершкове масло"
+],
+steps:[
+"Наріжте кімчі.",
+"Покладіть сир і кімчі між скибками хліба.",
+"Обсмажте на маслі до золотистої скоринки."
+]
+},
+{
+title:"Рожевий буряковий лате",
+tag:"Напої",
+type:"drink",
+origin:"Світові кав'ярні",
+desc:"Яскравий рожевий напій із буряковим соком.",
+img:"https://images.unsplash.com/photo-1541167760496-1628856ab772",
+ingredients:[
+"100 мл бурякового соку",
+"180 мл молока",
+"Мед",
+"Кориця"
+],
+steps:[
+"Підігрійте молоко.",
+"Змішайте сік із медом.",
+"Влийте молоко.",
+"Додайте корицю."
+]
+},
+{
+title:"Рамен карбонара",
+tag:"Несолодке",
+type:"savory",
+origin:"Японія / Італія",
+desc:"Японська локшина в італійському вершковому стилі.",
+img:"https://images.unsplash.com/photo-1569718212165-3a8278d5f624",
+ingredients:[
+"1 порція рамену",
+"1 яйце",
+"30 г пармезану",
+"Вершкове масло",
+"Чорний перець"
+],
+steps:[
+"Зваріть локшину.",
+"Змішайте яйце з пармезаном.",
+"Зніміть локшину з вогню.",
+"Швидко перемішайте з яєчною сумішшю."
+]
+},
+{
+title:"Піца з дуріаном",
+tag:"Несолодке",
+type:"savory",
+origin:"Південно-Східна Азія",
+desc:"Незвичайна піца з фруктом, який має дуже інтенсивний аромат.",
+img:"https://images.unsplash.com/photo-1513104890138-7c749659a591",
+ingredients:[
+"Основа для піци",
+"80 г м'якоті дуріана",
+"100 г моцарели",
+"Вершковий сир"
+],
+steps:[
+"Змішайте дуріан із вершковим сиром.",
+"Нанесіть суміш на основу.",
+"Додайте моцарелу.",
+"Випікайте при 220°C 10–12 хвилин."
+]
+}
+];
+
+const grid = document.getElementById("grid");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+let active = "all";
+
+function render() {
+  const q = search.value.toLowerCase();
+
+  const filtered = recipes.filter(r =>
+    (active === "all" || r.type === active) &&
+    (r.title + r.origin + r.desc).toLowerCase().includes(q)
+  );
+
+  count.textContent = filtered.length + " рецептів у колекції";
+
+  grid.innerHTML = filtered.map(r => `
+    <article class="card">
+      <img src="${r.img}" alt="${r.title}" loading="lazy">
+
+      <div class="card-body">
+        <div class="tag">${r.tag}</div>
+        <h2>${r.title}</h2>
+        <div class="origin">${r.origin}</div>
+        <p class="description">${r.desc}</p>
+
+        <details>
+          <summary>Інгредієнти та рецепт</summary>
+
+          <div class="recipe">
+            <strong>Інгредієнти:</strong>
+            <ul>
+              ${r.ingredients.map(x => `<li>${x}</li>`).join("")}
+            </ul>
+
+            <strong>Приготування:</strong>
+            <ol>
+              ${r.steps.map(x => `<li>${x}</li>`).join("")}
+            </ol>
+          </div>
+        </details>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".active").classList.remove("active");
+    button.classList.add("active");
+    active = button.dataset.filter;
+    render();
+  });
+});
+
+search.addEventListener("input", render);
+
+render();
+</script>
+
+</body>
+</html>
